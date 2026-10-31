@@ -145,7 +145,7 @@ run_ife <- function(dat, regs, nfac = NFAC, tol = IFE_TOL, maxit = IFE_MAXIT) {
         Bai2   <- Bai1 %*% crossprod(XData, YData0)
         resid  <- YData - XData %*% Bai2
         resid1 <- t(matrix(resid, nrow = t))
-        resid1[resid0 == 0] <- LFact[resid0 == 0]      # fill gaps with pcs
+        resid1[resid0 == 0] <- t(matrix(LFact, nrow = t))[resid0 == 0]      # fill gaps with pcs
         eiv    <- eigen(crossprod(resid1) / obs)
         Fmat   <- sqrt(t) * eiv$vectors[, 1:nfac]
         Lambda <- t((t(Fmat) %*% t(resid1)) / t)

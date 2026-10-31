@@ -31,7 +31,11 @@ out_dir <- file.path(root_dir, "Revision_2026Aug", "output")
 # fix random seed for reproducibility
 set.seed(20260814)
 NDRAW <- 1000
-SSP   <- "SSP585"
+## scenario from the command line, e.g.  Rscript 7_bootstrap_lagged_projection.R SSP245 ; SSP585 keeps the
+## original output names, other scenarios get a _ssp### suffix
+args <- commandArgs(trailingOnly = TRUE)
+SSP  <- if (length(args)) toupper(args[1]) else "SSP585"
+SFX  <- if (SSP == "SSP585") "" else paste0("_", tolower(SSP))
 SPECS <- "Interactive"
 LAGS  <- 0:2
 
@@ -141,11 +145,11 @@ for (sp in SPECS) {
 summ  <- bind_rows(res)
 draws <- bind_rows(paths)
 
-write_csv(summ,  file.path(out_dir, "bootstrap_lagged_summary.csv"))
-write_csv(draws, file.path(out_dir, "bootstrap_lagged_draws.csv"))
-write_csv(bind_rows(fanq), file.path(out_dir, "bootstrap_lagged_path_quantiles.csv"))
+write_csv(summ,  file.path(out_dir, paste0("bootstrap_lagged_summary", SFX, ".csv")))
+write_csv(draws, file.path(out_dir, paste0("bootstrap_lagged_draws", SFX, ".csv")))
+write_csv(bind_rows(fanq), file.path(out_dir, paste0("bootstrap_lagged_path_quantiles", SFX, ".csv")))
 
-sink(file.path(out_dir, "bootstrap_lagged.txt"))
+sink(file.path(out_dir, paste0("bootstrap_lagged", SFX, ".txt")))
 cat("BOOTSTRAP DISTRIBUTION OF GLOBAL 2100 DAMAGE -- DISTRIBUTED-LAG MODEL\n")
 cat("=====================================================================\n\n")
 cat("Scenario:", SSP, "| draws:", NDRAW, "| countries:", nrow(inp$cl), "\n")
@@ -156,4 +160,4 @@ print(as.data.frame(summ %>% mutate(across(where(is.numeric), ~round(.x, 4)))),
       row.names = FALSE)
 sink()
 
-cat("\nWritten to output/bootstrap_lagged_{summary,draws,path_quantiles}.csv and .txt\n")
+cat(sprintf("\nWritten to output/bootstrap_lagged_{summary,draws,path_quantiles}%s.csv and .txt\n", SFX))

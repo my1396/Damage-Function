@@ -166,7 +166,7 @@ YData0[is.na(YData)]    = 0
 Bai2      = Bai1%*%t(XData)%*%YData0 #initial estimates of coef.
 resid     = YData - XData%*%Bai2
 resid1    = t(matrix(resid, ncol = length(resid)/t , nrow = t)) #NxT
-resid1[resid0==0]  = LFact[resid0==0] #replacing missing values with pcs 
+resid1[resid0==0]  = t(matrix(LFact, nrow = t))[resid0==0] #replacing missing values with pcs 
 eiv       = eigen((t(resid1)%*%resid1)/obs) #principal components
 Fmat      = sqrt(t)*eiv$vectors[,1:4] #Fhat Txk
 Lambda    = t((t(Fmat)%*%t(resid1))/t) #Lambdahat Nxk

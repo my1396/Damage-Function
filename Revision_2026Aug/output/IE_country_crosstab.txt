@@ -62,8 +62,8 @@ IE > 0  (interaction makes the GDP impact BETTER)
 
                  Dir: positive   Dir: negative
 --------------  --------------  --------------
-All: positive                0               3
-All: negative                0             107
+All: positive                1               0
+All: negative                0             119
 
 
 IE < 0  (interaction makes the GDP impact WORSE)
@@ -73,7 +73,7 @@ IE < 0  (interaction makes the GDP impact WORSE)
                  Dir: positive   Dir: negative
 --------------  --------------  --------------
 All: positive               23               0
-All: negative                1              15 
+All: negative                1               5 
 
 -- as % of countries --
 IE > 0  (interaction makes the GDP impact BETTER)
@@ -82,8 +82,8 @@ IE > 0  (interaction makes the GDP impact BETTER)
 
                 Dir: positive   Dir: negative 
 --------------  --------------  --------------
-All: positive   0.0%            2.0%          
-All: negative   0.0%            71.8%         
+All: positive   0.7%            0.0%          
+All: negative   0.0%            79.9%         
 
 
 IE < 0  (interaction makes the GDP impact WORSE)
@@ -93,14 +93,14 @@ IE < 0  (interaction makes the GDP impact WORSE)
                 Dir: positive   Dir: negative 
 --------------  --------------  --------------
 All: positive   15.4%           0.0%          
-All: negative   0.7%            10.1%          
+All: negative   0.7%            3.4%           
 
 -- regional composition of the dominant cell (IE>0, All<0, Dir<0) --
  region  n
   _SSAF 36
-   _LAC 21
-  _SEAS 21
+   _LAC 25
+  _SEAS 22
   _MENA 15
- _WEOFF  8
-  _EECA  4
-   <NA>  2
+  _EECA  9
+ _WEOFF  9
+   <NA>  3

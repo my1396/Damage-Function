@@ -25,6 +25,17 @@ PROJ_HORIZ <- 80
 PROJ_YEARS <- seq(2021, 2100)
 PROJ_TCAP  <- Inf     # set to 30 for the BHM out-of-sample cap
 
+## climate inputs of the projections
+##   "raw"      model-mean 2015-2024 level + raw multi-model trend (CMIP6, 8-14
+##              models, a different set per SSP); the original setting
+##   "obs"      observed 2010-2019 level (population-weighted, full-sample panel,
+##              the data the regressions use) + raw trend
+##   "obs_ar6"  observed level + trend rescaled so implied global warming equals
+##              the IPCC AR6 best estimate (12_climate_ar6_scale.R); close to
+##              Burke et al. (2026): observed baseline + FaIR warming pattern-
+##              scaled to countries
+PROJ_CLIMATE <- "raw"
+
 REGS_DIRECT   <- c("tmp", "tmp2", "pre", "pre2")
 REGS_INTERACT <- c(REGS_DIRECT, "tmp_pre", "tmp2_pre", "pre2_tmp", "tmp2_pre2")
 regs_for <- function(sp) if (sp == "Interactive") REGS_INTERACT else REGS_DIRECT
@@ -35,7 +46,9 @@ regs_for <- function(sp) if (sp == "Interactive") REGS_INTERACT else REGS_DIRECT
 ## gp0 (baseline GDP per capita, constant 2010 US$, mean 2015-2019).
 ## -----------------------------------------------------------------------------
 load_projection_inputs <- function(ssp,
-                                   root_dir = "/Users/menghan/Documents/GDP/Shared folder") {
+                                   root_dir = "/Users/menghan/Documents/GDP/Shared folder",
+                                   climate = PROJ_CLIMATE) {
+    stopifnot(climate %in% c("raw", "obs", "obs_ar6"))
     tmp_df <- read_csv(file.path(root_dir, sprintf("data/%s/climate_trend/climate_trend_tas.csv", ssp)),
                        show_col_types = FALSE)
     pre_df <- read_csv(file.path(root_dir, sprintf("data/%s/climate_trend/climate_trend_pr.csv", ssp)),
@@ -46,6 +59,26 @@ load_projection_inputs <- function(ssp,
         select(ISO_C3, tmp_start = start, tmp_trend = trend_annual) %>%
         inner_join(pre_df %>% select(ISO_C3, pre_start = start, pre_trend = trend_annual),
                    by = "ISO_C3")
+    if (climate != "raw") {
+        obs <- haven::read_dta(file.path(root_dir, "data/GDP_reg_panelData_full_sample.dta")) %>%
+            mutate(iso = as.character(iso)) %>%
+            filter(year %in% 2010:2019) %>%
+            group_by(iso) %>%
+            summarise(tmp_obs = mean(tmp, na.rm = TRUE), pre_obs = mean(pre, na.rm = TRUE),
+                      .groups = "drop") %>%
+            filter(is.finite(tmp_obs), is.finite(pre_obs))
+        cl <- cl %>%
+            inner_join(obs, by = c("ISO_C3" = "iso")) %>%
+            mutate(tmp_start = tmp_obs, pre_start = pre_obs) %>%
+            select(-tmp_obs, -pre_obs)
+    }
+    if (climate == "obs_ar6") {
+        sc <- read_csv(file.path(root_dir, "Revision_2026Aug/output/climate_ar6_scale.csv"),
+                       show_col_types = FALSE)
+        k  <- sc$scale[sc$ssp == ssp]
+        stopifnot(length(k) == 1)
+        cl <- cl %>% mutate(tmp_trend = tmp_trend * k, pre_trend = pre_trend * k)
+    }
 
     g <- read_csv(file.path(root_dir, sprintf("data/baseline_growth/%s_GrowthProjections.csv",
                                               substr(ssp, 1, 4))), show_col_types = FALSE)

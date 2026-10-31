@@ -35,7 +35,11 @@ out_dir <- file.path(root_dir, "Revision_2026Aug", "output")
 fig_dir <- file.path(root_dir, "Revision_2026Aug", "figures")
 dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
 
-SSP     <- "SSP585"
+## scenario from the command line, e.g.  Rscript 9-1_IE_country_decomposition.R SSP245 ; SSP585 keeps the
+## original output names, other scenarios get a _ssp### suffix
+args <- commandArgs(trailingOnly = TRUE)
+SSP  <- if (length(args)) toupper(args[1]) else "SSP585"
+SFX  <- if (SSP == "SSP585") "" else paste0("_", tolower(SSP))
 LAGS    <- 0            # decomposition is only identified at L = 0
 regs    <- REGS_INTERACT
 idx_dir <- 1:4
@@ -77,7 +81,7 @@ cdec <- map_dfr(c("AFE", "IFE"), decompose_country) %>%
     ) %>%
     left_join(region, by = "ISO_C3")
 
-f_name <- file.path(out_dir, "IE_country_decomposition.csv")
+f_name <- file.path(out_dir, paste0("IE_country_decomposition", SFX, ".csv"))
 write_csv(cdec, f_name)
 
 cdec <- read_csv(f_name, show_col_types = FALSE)
@@ -126,11 +130,11 @@ format_cross_tab <- function(d, show_pct = FALSE) {
     })
 }
 
-sink(file.path(out_dir, "IE_country_crosstab.txt"))
+sink(file.path(out_dir, paste0("IE_country_crosstab", SFX, ".txt")))
 for (est in c("AFE", "IFE")) {
     d <- cdec %>% filter(estimator == est)
     cat("\n##########################################################\n")
-    cat(sprintf("## %s --- %d countries, SSP585, L = 0, impacts at 2100\n", est, nrow(d)))
+    cat(sprintf("## %s --- %d countries, %s, L = 0, impacts at 2100\n", est, nrow(d), SSP))
     cat("##########################################################\n\n")
     cat(paste(format_cross_tab(d), collapse = "\n"), "\n")
     cat("\n-- as % of countries --\n")
@@ -260,8 +264,11 @@ make_map <- function(est) {
         )
 }
 
+est <- "IFE"
+make_map(est)
+
 for (est in c("AFE", "IFE")) {
-    ggsave(file.path(fig_dir, sprintf("fig_IE_country_map_%s.png", tolower(est))),
+    ggsave(file.path(fig_dir, sprintf("fig_IE_country_map_%s%s.png", tolower(est), SFX)),
            make_map(est), width = 14, height = 6.26, dpi = 200, bg = "transparent")
 }
 

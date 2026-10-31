@@ -5,6 +5,7 @@
 *.Rproj
 *.RDS
 *.xlsx
+*.txt
 *.html
 .vscode/
 ~*.stswp
@@ -17,8 +18,9 @@ data/population/
 data/cntry_code.csv
 data/historical_climate
 
-# root level figures folder
-/figures/
+# all levels of figures folder
+figures/
+output/
 
 # --- SSP scenario data ------------------------------------------------------
 # The per-scenario folders are 1.8-3.9 GB each (10.8 GB total) and stay out of

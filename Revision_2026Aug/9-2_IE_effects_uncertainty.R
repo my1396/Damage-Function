@@ -43,7 +43,11 @@ dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
 
 set.seed(20260814)                       # same stream as 7_, so draw b matches
 NDRAW   <- 1000
-SSP     <- "SSP585"
+## scenario from the command line, e.g.  Rscript 9-2_IE_effects_uncertainty.R SSP245 ; SSP585 keeps the
+## original output names, other scenarios get a _ssp### suffix
+args <- commandArgs(trailingOnly = TRUE)
+SSP  <- if (length(args)) toupper(args[1]) else "SSP585"
+SFX  <- if (SSP == "SSP585") "" else paste0("_", tolower(SSP))
 SPEC    <- "Interactive"
 LAGS    <- 0:2
 YEARS   <- PROJ_YEARS
@@ -172,11 +176,11 @@ for (est in c("AFE", "IFE")) {
 fq   <- bind_rows(fanq)
 summ <- bind_rows(res)
 
-write_csv(fq,               file.path(out_dir, "IE_effects_path_quantiles.csv"))
-write_csv(bind_rows(draws), file.path(out_dir, "IE_effects_draws_2100.csv"))
+write_csv(fq,               file.path(out_dir, paste0("IE_effects_path_quantiles", SFX, ".csv")))
+write_csv(bind_rows(draws), file.path(out_dir, paste0("IE_effects_draws_2100", SFX, ".csv")))
 
 ## the All component reproduces 7_ exactly if the two draw streams agree
-ref_file <- file.path(out_dir, "bootstrap_lagged_path_quantiles.csv")
+ref_file <- file.path(out_dir, paste0("bootstrap_lagged_path_quantiles", SFX, ".csv"))
 if (file.exists(ref_file)) {
     ref <- read_csv(ref_file, show_col_types = FALSE)
     chk <- fq %>% filter(component == "All") %>%
@@ -261,7 +265,7 @@ p <- p +
         plot.subtitle    = element_text(size = rel(1.0), margin = margin(b = 4)),
         plot.caption     = element_text(size = rel(0.75), lineheight = 1.1))
 p
-ggsave(file.path(fig_dir, "fig_IE_effects_fan.png"), p,
+ggsave(file.path(fig_dir, paste0("fig_IE_effects_fan", SFX, ".png")), p,
        width = 8.8, height = 5.8, dpi = 200, bg = SURFACE)
 
 ## ========================================================================== ##
@@ -279,7 +283,7 @@ tab <- summ %>%
               `P(IE > 0)`     = round(p_mitigate, 3),
               `sd(IE)/sd(All)` = round(sd / sd_all, 2))
 
-sink(file.path(out_dir, "IE_effects_uncertainty.txt"))
+sink(file.path(out_dir, paste0("IE_effects_uncertainty", SFX, ".txt")))
 cat("BOOTSTRAP UNCERTAINTY OF THE INTERACTIVE CONTRIBUTION (IE-effects)\n")
 cat("==================================================================\n\n")
 cat("Scenario:", SSP, "| spec:", SPEC, "| draws:", NDRAW,
