@@ -7,11 +7,12 @@
 *.xlsx
 *.txt
 *.html
-.vscode/
+*.log
 ~*.stswp
 
-# Stata auxiliary files
-*.log
+# ignore config files
+.vscode/
+
 
 # ignore data
 data/population/
@@ -21,6 +22,10 @@ data/historical_climate
 # all levels of figures folder
 figures/
 output/
+
+# Ignore selected scripts
+run_all.sh
+Output.md
 
 # --- SSP scenario data ------------------------------------------------------
 # The per-scenario folders are 1.8-3.9 GB each (10.8 GB total) and stay out of
