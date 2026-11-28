@@ -4,15 +4,16 @@ Country-level panel estimates of how temperature, precipitation, and their
 interaction affect GDP per-capita growth, and projections of the resulting
 economic impact to 2100 under the SSP scenarios.
 
-The repository holds two snapshots of the analysis:
+The repository holds three snapshots of the analysis:
 
 | Folder | Status |
 |---|---|
+| [`2026Nov/`](2026Nov) | Replication package of the November 2026 version (`papers/2026-Nov`): only the analyses of the paper; see its README. |
 | [`Revision_2026Aug/`](Revision_2026Aug) | Current revision. All new work goes here. |
 | [`ERL_2026Feb/`](ERL_2026Feb) | Version submitted to *Environmental Research Letters* (ERL), February 2026. Frozen. |
 
 
-Shared across both: [`data/`](data) (inputs), [`helper_function/`](helper_function),
+Shared across all: [`data/`](data) (inputs), [`src/`](src) (setup, ggplot theme, helpers),
 and `figures/` (root-level, untracked).
 
 ---
@@ -110,6 +111,7 @@ Main issues (fixed in the `Revision_2026Aug`): the global aggregation described 
 | `SSP_Population_weight.csv` | Population shares by scenario |
 | `baseline_growth/SSP{1,2,3,5}_GrowthProjections.csv` | Counterfactual growth |
 | `SSP{126,245,370,585}/climate_trend/climate_trend_{tas,pr}.csv` | Projected climate trends |
+| `bhm2015/CountryTempChange_RCP85.csv` | Country-to-global warming ratios (Burke, Hsiang and Miguel 2015), for the AR6 rescaling of `2026Nov` |
 
 ---
 
