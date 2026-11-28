@@ -13,6 +13,9 @@
 ##   - L = 5 (5 lags available) and L = 0 (all available observations),
 ##   - two windows: all years, and 1971-2019,
 ##   - Interactive and Direct specifications.
+## Main sample (rows with ref_L = 0 and L = 5): all years, and for L = 5 the
+## countries the restriction keeps in the L = 0 sample, so that the L = 0 and
+## L = 5 models are estimated on the same countries.
 ##
 ## Estimators and evaluation are those of 3-9_lag5_sample_robustness.R (its
 ## data and estimator sections are evaluated here). Point estimates for the
@@ -66,16 +69,26 @@ set_model <- function(sp, LL) {
     terms <<- c(regs, if (LL > 0) as.vector(outer(paste0("l", 1:LL, "_"), regs, paste0)))
 }
 
-## estimation sample; restrict = TRUE keeps years with data and countries
-## observed in >= MIN_SHARE of them, and rebuilds the country trend columns
-make_sample <- function(LL, win, restrict) {
+## observations of the LL-lag model in a window (logD_gdp NA elsewhere)
+window_sample <- function(LL, win) {
     d <- if (LL == 0 && win == "All years") base_nat else base
     if (win == "1971-2019") d$logD_gdp[d$year < WIN_START] <- NA
-    ok <- complete.cases(d[, c("logD_gdp", terms)])
-    d$logD_gdp[!ok] <- NA
+    lag_terms <- if (LL > 0) as.vector(outer(paste0("l", 1:LL, "_"), regs, paste0))
+    d$logD_gdp[!complete.cases(d[, c("logD_gdp", regs, lag_terms)])] <- NA
+    d
+}
+
+## estimation sample; restrict = TRUE keeps the years with data, and the
+## countries observed in >= MIN_SHARE of the years with data of the ref-lag
+## sample (ref = LL: the model's own sample), and rebuilds the country trend
+## columns
+make_sample <- function(LL, win, restrict, ref = LL) {
+    d <- window_sample(LL, win)
     if (!restrict) return(d)
-    yk <- sort(unique(d$year[ok]))
-    sh <- tapply(ok & d$year %in% yk, d$iso, sum) / length(yk)
+    yk <- sort(unique(d$year[!is.na(d$logD_gdp)]))
+    r  <- window_sample(ref, win)
+    ok <- !is.na(r$logD_gdp)
+    sh <- tapply(ok, r$iso, sum) / n_distinct(r$year[ok])
     ck <- names(sh)[sh >= MIN_SHARE]
     d  <- d %>%
         filter(iso %in% ck, year %in% yk) %>%
@@ -111,13 +124,19 @@ inp <- lapply(setNames(SSPS, SSPS), load_projection_inputs, root_dir = root_dir)
 ## ========================================================================== ##
 ## 3. Fit and evaluate ---------------------------------------------------------
 ## ========================================================================== ##
-cfg <- expand_grid(L = c(0, 5), window = c("All years", "1971-2019"),
-                   restricted = c(FALSE, TRUE), estimator = c("IFE", "AFE"),
-                   spec = c("Interactive", "Direct"))
+## ref_L: lag length whose sample selects the countries of a restricted panel
+cfg <- bind_rows(
+    expand_grid(L = c(0, 5), window = c("All years", "1971-2019"),
+                restricted = c(FALSE, TRUE), estimator = c("IFE", "AFE"),
+                spec = c("Interactive", "Direct")) %>% mutate(ref_L = L),
+    ## main sample, L = 5 on the countries of the L = 0 model
+    expand_grid(L = 5, window = "All years", restricted = TRUE,
+                estimator = c("IFE", "AFE"), spec = c("Interactive", "Direct"),
+                ref_L = 0))
 res <- mclapply(seq_len(nrow(cfg)), function(r) {
     cf <- cfg[r, ]
     set_model(cf$spec, cf$L)
-    d <- make_sample(cf$L, cf$window, cf$restricted)
+    d <- make_sample(cf$L, cf$window, cf$restricted, cf$ref_L)
     f <- if (cf$estimator == "IFE") run_ife(d) else run_afe(d)
     pts <- c(setNames(as.list(Tq), sprintf("T %.1fC", Tq)), list(`GDP-weighted` = NA))
     me <- imap_dfr(pts, function(Tv, nm) {

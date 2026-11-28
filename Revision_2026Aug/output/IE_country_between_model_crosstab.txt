@@ -4,6 +4,649 @@ BETWEEN-MODEL INTERACTIVE CONTRIBUTION, BY COUNTRY
 IE_i = delta^M8_i - delta^M4_i at 2100, the difference between the two
 SEPARATELY ESTIMATED models. Contrast 9-1, which zeroes the interaction
 coefficients inside the M = 8 fit to build its delta^Dir.
+Main sample (112 countries), point estimates.
+
+##########################################################
+## AFE --- 148 countries, SSP126, L = 0, impacts at 2100
+##########################################################
+
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive              10              3
+M8: negative               0             63
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive              31              0
+M8: negative               3             38 
+
+-- as % of countries --
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   6.8%           2.0%         
+M8: negative   0.0%           42.6%        
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   20.9%          0.0%         
+M8: negative   2.0%           25.7%         
+
+-- regional composition of the dominant cell --
+   (IE positive, M8 negative, M4 negative), n = 63
+ region  n
+  _SSAF 25
+   _LAC 20
+  _SEAS 14
+ _WEOFF  3
+   <NA>  1
+
+##########################################################
+## IFE --- 148 countries, SSP126, L = 0, impacts at 2100
+##########################################################
+
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               9              0
+M8: negative               0             63
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive              21              0
+M8: negative               5             50 
+
+-- as % of countries --
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   6.1%           0.0%         
+M8: negative   0.0%           42.6%        
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   14.2%          0.0%         
+M8: negative   3.4%           33.8%         
+
+-- regional composition of the dominant cell --
+   (IE positive, M8 negative, M4 negative), n = 63
+ region  n
+  _SSAF 24
+   _LAC 18
+  _SEAS 17
+ _WEOFF  2
+  _EECA  1
+   <NA>  1
+
+##########################################################
+## AFE --- 148 countries, SSP126, L = 5, impacts at 2100
+##########################################################
+
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               6             14
+M8: negative               0             55
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               0              0
+M8: negative               3             70 
+
+-- as % of countries --
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   4.1%           9.5%         
+M8: negative   0.0%           37.2%        
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   0.0%           0.0%         
+M8: negative   2.0%           47.3%         
+
+-- regional composition of the dominant cell --
+   (IE negative, M8 negative, M4 negative), n = 70
+ region  n
+  _SSAF 24
+  _MENA 15
+ _WEOFF 14
+  _EECA  5
+   _LAC  5
+  _SEAS  5
+   <NA>  2
+
+##########################################################
+## IFE --- 148 countries, SSP126, L = 5, impacts at 2100
+##########################################################
+
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               0             24
+M8: negative               0             35
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               0              0
+M8: negative               0             89 
+
+-- as % of countries --
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   0.0%           16.2%        
+M8: negative   0.0%           23.6%        
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   0.0%           0.0%         
+M8: negative   0.0%           60.1%         
+
+-- regional composition of the dominant cell --
+   (IE negative, M8 negative, M4 negative), n = 89
+ region  n
+  _SSAF 30
+   _LAC 20
+  _SEAS 20
+ _WEOFF 10
+  _MENA  4
+  _EECA  3
+   <NA>  2
+
+##########################################################
+## AFE --- 148 countries, SSP245, L = 0, impacts at 2100
+##########################################################
+
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive              19              4
+M8: negative               0             66
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive              20              0
+M8: negative               1             38 
+
+-- as % of countries --
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   12.8%          2.7%         
+M8: negative   0.0%           44.6%        
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   13.5%          0.0%         
+M8: negative   0.7%           25.7%         
+
+-- regional composition of the dominant cell --
+   (IE positive, M8 negative, M4 negative), n = 66
+ region  n
+  _SSAF 27
+   _LAC 20
+  _SEAS 13
+ _WEOFF  5
+   <NA>  1
+
+##########################################################
+## IFE --- 148 countries, SSP245, L = 0, impacts at 2100
+##########################################################
+
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive              16              0
+M8: negative               0             71
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive              15              0
+M8: negative               0             46 
+
+-- as % of countries --
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   10.8%          0.0%         
+M8: negative   0.0%           48.0%        
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   10.1%          0.0%         
+M8: negative   0.0%           31.1%         
+
+-- regional composition of the dominant cell --
+   (IE positive, M8 negative, M4 negative), n = 71
+ region  n
+  _SSAF 26
+   _LAC 20
+  _SEAS 17
+  _EECA  3
+ _WEOFF  3
+   <NA>  2
+
+##########################################################
+## AFE --- 148 countries, SSP245, L = 5, impacts at 2100
+##########################################################
+
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               4             12
+M8: negative               0             60
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               0              0
+M8: negative               2             70 
+
+-- as % of countries --
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   2.7%           8.1%         
+M8: negative   0.0%           40.5%        
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   0.0%           0.0%         
+M8: negative   1.4%           47.3%         
+
+-- regional composition of the dominant cell --
+   (IE negative, M8 negative, M4 negative), n = 70
+ region  n
+  _SSAF 21
+ _WEOFF 16
+  _MENA 15
+  _EECA  6
+   _LAC  6
+  _SEAS  4
+   <NA>  2
+
+##########################################################
+## IFE --- 148 countries, SSP245, L = 5, impacts at 2100
+##########################################################
+
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               0             15
+M8: negative               0             40
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               0              0
+M8: negative               0             93 
+
+-- as % of countries --
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   0.0%           10.1%        
+M8: negative   0.0%           27.0%        
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   0.0%           0.0%         
+M8: negative   0.0%           62.8%         
+
+-- regional composition of the dominant cell --
+   (IE negative, M8 negative, M4 negative), n = 93
+ region  n
+  _SSAF 33
+   _LAC 20
+  _SEAS 20
+ _WEOFF 10
+  _EECA  4
+  _MENA  4
+   <NA>  2
+
+##########################################################
+## AFE --- 147 countries, SSP370, L = 0, impacts at 2100
+##########################################################
+
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive              18              3
+M8: negative               0             66
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive              21              0
+M8: negative               0             39 
+
+-- as % of countries --
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   12.2%          2.0%         
+M8: negative   0.0%           44.9%        
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   14.3%          0.0%         
+M8: negative   0.0%           26.5%         
+
+-- regional composition of the dominant cell --
+   (IE positive, M8 negative, M4 negative), n = 66
+ region  n
+  _SSAF 28
+   _LAC 18
+  _SEAS 13
+ _WEOFF  4
+  _EECA  1
+  _MENA  1
+   <NA>  1
+
+##########################################################
+## IFE --- 147 countries, SSP370, L = 0, impacts at 2100
+##########################################################
+
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive              11              1
+M8: negative               0             71
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive              16              0
+M8: negative               1             47 
+
+-- as % of countries --
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   7.5%           0.7%         
+M8: negative   0.0%           48.3%        
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   10.9%          0.0%         
+M8: negative   0.7%           32.0%         
+
+-- regional composition of the dominant cell --
+   (IE positive, M8 negative, M4 negative), n = 71
+ region  n
+  _SSAF 27
+   _LAC 18
+  _SEAS 16
+  _EECA  4
+ _WEOFF  3
+   <NA>  2
+  _MENA  1
+
+##########################################################
+## AFE --- 147 countries, SSP370, L = 5, impacts at 2100
+##########################################################
+
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               4              9
+M8: negative               0             63
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               0              0
+M8: negative               2             69 
+
+-- as % of countries --
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   2.7%           6.1%         
+M8: negative   0.0%           42.9%        
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   0.0%           0.0%         
+M8: negative   1.4%           46.9%         
+
+-- regional composition of the dominant cell --
+   (IE negative, M8 negative, M4 negative), n = 69
+ region  n
+  _SSAF 20
+ _WEOFF 16
+  _MENA 15
+  _EECA  7
+   _LAC  5
+  _SEAS  4
+   <NA>  2
+
+##########################################################
+## IFE --- 147 countries, SSP370, L = 5, impacts at 2100
+##########################################################
+
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               0             14
+M8: negative               0             47
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               0              0
+M8: negative               0             86 
+
+-- as % of countries --
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   0.0%           9.5%         
+M8: negative   0.0%           32.0%        
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   0.0%           0.0%         
+M8: negative   0.0%           58.5%         
+
+-- regional composition of the dominant cell --
+   (IE negative, M8 negative, M4 negative), n = 86
+ region  n
+  _SSAF 32
+  _SEAS 19
+   _LAC 14
+ _WEOFF 11
+  _EECA  4
+  _MENA  4
+   <NA>  2
 
 ##########################################################
 ## AFE --- 149 countries, SSP585, L = 0, impacts at 2100
@@ -15,8 +658,8 @@ IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
 
                 M4: positive   M4: negative
 -------------  -------------  -------------
-M8: positive              12              4
-M8: negative               0             65
+M8: positive              15              4
+M8: negative               0             72
 
 
 IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
@@ -25,8 +668,8 @@ IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
 
                 M4: positive   M4: negative
 -------------  -------------  -------------
-M8: positive              15              0
-M8: negative               0             53 
+M8: positive              17              0
+M8: negative               1             40 
 
 -- as % of countries --
 IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
@@ -35,8 +678,8 @@ IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
 
                M4: positive   M4: negative 
 -------------  -------------  -------------
-M8: positive   8.1%           2.7%         
-M8: negative   0.0%           43.6%        
+M8: positive   10.1%          2.7%         
+M8: negative   0.0%           48.3%        
 
 
 IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
@@ -45,18 +688,18 @@ IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
 
                M4: positive   M4: negative 
 -------------  -------------  -------------
-M8: positive   10.1%          0.0%         
-M8: negative   0.0%           35.6%         
+M8: positive   11.4%          0.0%         
+M8: negative   0.7%           26.8%         
 
 -- regional composition of the dominant cell --
-   (IE positive, M8 negative, M4 negative), n = 65
+   (IE positive, M8 negative, M4 negative), n = 72
  region  n
   _SSAF 26
-   _LAC 14
-  _SEAS 11
- _WEOFF  7
-  _EECA  4
-   <NA>  2
+   _LAC 24
+  _SEAS 12
+ _WEOFF  5
+   <NA>  3
+  _EECA  1
   _MENA  1
 
 ##########################################################
@@ -69,8 +712,8 @@ IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
 
                 M4: positive   M4: negative
 -------------  -------------  -------------
-M8: positive               6              2
-M8: negative               0             55
+M8: positive              12              1
+M8: negative               0             77
 
 
 IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
@@ -79,8 +722,8 @@ IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
 
                 M4: positive   M4: negative
 -------------  -------------  -------------
-M8: positive              18              0
-M8: negative               0             68 
+M8: positive              12              0
+M8: negative               1             46 
 
 -- as % of countries --
 IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
@@ -89,8 +732,8 @@ IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
 
                M4: positive   M4: negative 
 -------------  -------------  -------------
-M8: positive   4.0%           1.3%         
-M8: negative   0.0%           36.9%        
+M8: positive   8.1%           0.7%         
+M8: negative   0.0%           51.7%        
 
 
 IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
@@ -99,16 +742,123 @@ IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
 
                M4: positive   M4: negative 
 -------------  -------------  -------------
-M8: positive   12.1%          0.0%         
-M8: negative   0.0%           45.6%         
+M8: positive   8.1%           0.0%         
+M8: negative   0.7%           30.9%         
 
 -- regional composition of the dominant cell --
-   (IE negative, M8 negative, M4 negative), n = 68
+   (IE positive, M8 negative, M4 negative), n = 77
  region  n
-   _LAC 15
-  _MENA 15
-  _EECA 12
-  _SSAF 11
-  _SEAS  7
- _WEOFF  6
+  _SSAF 25
+   _LAC 24
+  _SEAS 17
+  _EECA  6
+ _WEOFF  3
+   <NA>  2
+
+##########################################################
+## AFE --- 149 countries, SSP585, L = 5, impacts at 2100
+##########################################################
+
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               4              6
+M8: negative               0             69
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               0              0
+M8: negative               1             69 
+
+-- as % of countries --
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   2.7%           4.0%         
+M8: negative   0.0%           46.3%        
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   0.0%           0.0%         
+M8: negative   0.7%           46.3%         
+
+-- regional composition of the dominant cell --
+   (IE negative, M8 negative, M4 negative), n = 69
+ region  n
+ _WEOFF 17
+  _SSAF 16
+  _MENA 14
+  _EECA 10
+  _SEAS  6
+   _LAC  5
+   <NA>  1
+
+##########################################################
+## IFE --- 149 countries, SSP585, L = 5, impacts at 2100
+##########################################################
+
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               0              9
+M8: negative               0             44
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+                M4: positive   M4: negative
+-------------  -------------  -------------
+M8: positive               0              0
+M8: negative               0             96 
+
+-- as % of countries --
+IE > 0  (the M = 8 model gives a BETTER GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   0.0%           6.0%         
+M8: negative   0.0%           29.5%        
+
+
+IE < 0  (the M = 8 model gives a WORSE GDP impact than M = 4)
+============================================================ 
+
+
+               M4: positive   M4: negative 
+-------------  -------------  -------------
+M8: positive   0.0%           0.0%         
+M8: negative   0.0%           64.4%         
+
+-- regional composition of the dominant cell --
+   (IE negative, M8 negative, M4 negative), n = 96
+ region  n
+  _SSAF 31
+   _LAC 23
+  _SEAS 22
+ _WEOFF 10
+  _EECA  4
+  _MENA  4
    <NA>  2

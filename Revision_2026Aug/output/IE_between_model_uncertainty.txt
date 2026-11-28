@@ -1,56 +1,56 @@
 BETWEEN-MODEL INTERACTIVE CONTRIBUTION: BOOTSTRAP UNCERTAINTY
 =============================================================
 
-Scenario: SSP585 | draws: 1000 | countries: 149 
+Scenario: SSP585 | draws: 1000 | projected countries: 149 
+Main sample: the 112 countries observed in at least 75% of the 58 years 1962-2019, all years with L lags available. 
+Climate: observed 2010-2019 baseline + CMIP6 trends rescaled to IPCC AR6 warming. 
+
 IE^between_t = delta^M8_t - delta^M4_t, the difference between the two
 SEPARATELY ESTIMATED models plotted in 8_plot_global_path.R. Contrast 9-2,
 which zeroes the interaction coefficients inside the M = 8 fit.
 A POSITIVE value means the interactive model projects milder damages.
 
 Both models are fitted to the same panel, so every draw keeps the two
-PAIRED. AFE refits both on each resampled country panel; IFE draws from
-the stacked-score joint covariance of 3-1_joint_covariance.R (meat: V_clu ).
-Drawing them independently inflates the 90% band by the factor in
-the 'indep infl' columns of the second table.
+PAIRED. AFE and IFE both draw from the stacked-score joint covariance of
+3-16_joint_covariance_main.R (meat: V_clu ); these are the bands of the
+figures. AFE is also refit on each resampled country panel, as a check.
+Drawing the two models independently inflates the 90% band by the factor
+in the 'indep infl' columns of the third table.
 Units: percentage points of the 2100 GDP ratio.
 
- estimator L                    method draws IE 2100 (pp) median (pp) sd (pp)
-       AFE 0        Country resampling  1000          6.4         6.2     7.6
-       AFE 1        Country resampling  1000          2.0         2.9    12.7
-       AFE 2        Country resampling  1000         -3.9        -0.5    23.0
-       IFE 0 Joint analytic covariance  1000          3.0         3.3     3.7
-       IFE 1 Joint analytic covariance  1000         -1.7        -0.8     4.4
-       IFE 2 Joint analytic covariance  1000          2.3         4.2    11.4
- 90% CI lo 90% CI hi 95% CI lo 95% CI hi P(IE > 0)
-      -2.3      20.0      -3.8      24.1     0.894
-      -5.5      24.1      -8.5      30.7     0.724
-     -19.6      31.0     -24.9      59.2     0.475
-      -1.2      10.3      -2.0      12.1     0.884
-      -5.6       7.3      -7.4      11.0     0.386
-      -4.1      26.2      -5.7      32.4     0.780
+ estimator L                    method draws IE 2100 (pp) median (pp) sd (pp) 90% CI lo 90% CI hi 95% CI lo 95% CI hi P(IE > 0)
+       AFE 0 Joint analytic covariance  1000         3.94        4.69    5.13     -0.89     14.88     -2.21     17.94     0.906
+       AFE 5 Joint analytic covariance  1000        -3.74        1.05   35.78    -13.49     52.39    -20.26     84.34     0.559
+       IFE 0 Joint analytic covariance  1000         1.11        1.42    2.08     -1.45      5.13     -2.21      6.13     0.783
+       IFE 5 Joint analytic covariance  1000        -5.23       -2.17   13.83    -27.64     11.46    -36.67     20.69     0.341
+       AFE 0        Country resampling  1000         3.94        3.58   33.36     -2.39     16.61     -3.55     23.60     0.879
+       AFE 5        Country resampling  1000        -3.74        2.65  481.09    -12.45    115.67    -18.07    214.34     0.623
 
 
---- Do the two paired routes agree? (90% width of IE_2100) ---
+--- IFE, L = 5, every scenario (analytic draws, the same in each) ---
+
+    ssp draws IE 2100 (pp) median (pp) sd (pp) 90% CI lo 90% CI hi 95% CI lo 95% CI hi P(IE > 0)
+ SSP126  1000        -1.19       -0.97    1.96     -4.36      1.93     -5.26      2.51     0.295
+ SSP245  1000        -2.80       -1.76    4.39    -10.41      4.18    -13.13      5.75     0.310
+ SSP370  1000        -2.25        0.00    8.58    -14.76     12.59    -22.82     15.92     0.499
+ SSP585  1000        -5.23       -2.17   13.83    -27.64     11.46    -36.67     20.69     0.341
+
+
+--- Do the two paired routes agree? (SSP585, 90% width of IE_2100) ---
 
 AFE is the only estimator that can be both refit and drawn analytically,
 so it is the only place the analytic route can be checked. 'AFE ratio' is
 analytic / resampled: near 1 means the joint covariance reproduces what
-actually refitting the models gives, which is the evidence that the IFE
-bands -- where no refit is possible -- can be trusted.
-The ratio comes in below 1: the analytic route imposes normality on c_hat
-while resampling picks up its heavier tails, the same effect 9-3 found
-when the country-resampled coefficient sd came in 1.1-1.6x the analytic
-clustered se. Read the IFE bands as, if anything, slightly narrow.
-The V_bai columns re-run the analytic route with Bai's heteroskedastic
+actually refitting the models gives, which is the evidence that the
+analytic bands of the figures can be trusted.
+The ratio comes in below 1: the analytic route imposes normality on b_hat
+while resampling picks up its heavier tails, so read the analytic bands
+as, if anything, too narrow.
+The IFE V_bai column re-runs the analytic route with Bai's heteroskedastic
 meat instead of the clustered one, as a sensitivity on that choice.
-'indep infl' is what the 90% width becomes if the M4 draws are shuffled
-against the M8 draws, i.e. if the pairing is thrown away.
+'indep infl' is what the 90% width of the analytic draws becomes if the M4
+draws are shuffled against the M8 draws, i.e. if the pairing is thrown away.
 
- L AFE resampled w90 AFE analytic w90 AFE ratio AFE analytic V_bai
- 0             0.223            0.196     0.879              0.190
- 1             0.296            0.214     0.723              0.234
- 2             0.506            0.400     0.791              0.388
- IFE analytic w90 IFE V_bai w90 AFE indep infl IFE indep infl
-            0.115         0.096          6.911          7.625
-            0.129         0.102          8.864          9.260
-            0.303         0.191          7.888          5.257
+ L AFE resampled w90 AFE analytic w90 AFE ratio IFE analytic w90 IFE V_bai w90 AFE indep infl IFE indep infl
+ 0             0.190            0.158     0.830            0.066         0.052         12.569         10.704
+ 5             1.281            0.659     0.514            0.391         0.310          7.153          7.826

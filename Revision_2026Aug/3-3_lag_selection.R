@@ -27,6 +27,10 @@
 ## sample. The Bewley reparameterisation leaves SSR unchanged, so the selected
 ## model's level-term coefficients are again the cumulative effects.
 ##
+## The fits are independent and run in parallel (NCORE forks), largest designs
+## first. IFE fits record their iteration count; 'converged' is FALSE when one
+## stopped at IFE_MAXIT.
+##
 ## Out: output/lag_selection_<est>_ic.csv , _best.csv , _cumulative_me.csv , .txt
 ##      (<est> = AFE, IFE or AFE_IFE, plus suffix _intmin / _intfree by rule)
 ## ========================================================================== ##
@@ -34,6 +38,7 @@
 library(plyr)
 suppressMessages(library(tidyverse))
 library(plm); library(lmtest); library(sandwich)
+library(parallel)
 
 root_dir <- "/Users/menghan/Documents/GDP/Shared folder"
 setwd(root_dir)
@@ -43,8 +48,9 @@ dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 NFAC      <- 4
 IFE_TOL   <- 1e-5    # tighter than 3_lagged_climate.R: SSR must be comparable across models
 IFE_MAXIT <- 10000
-LMAX      <- 8
+LMAX      <- 10
 LGRID     <- 0:LMAX
+NCORE     <- 16
 
 ## estimators and interaction-lag rule, e.g.  Rscript 3-3_lag_selection.R AFE free
 args       <- commandArgs(trailingOnly = TRUE)
@@ -220,7 +226,7 @@ grid <- expand_grid(spec = names(specs), estimator = ESTIMATORS,
     mutate(L_I = pmap(list(spec, L_T, L_P), int_lags)) %>%
     unnest(L_I)
 
-ic <- pmap_dfr(grid, function(spec, estimator, L_T, L_P, L_I) {
+fit_ic <- function(spec, estimator, L_T, L_P, L_I) {
     regs    <- specs[[spec]]
     allregs <- design_regs(regs, L_T, L_P, L_I)
     fit <- if (estimator == "AFE") run_afe(Pdata, allregs, regs)
@@ -228,11 +234,27 @@ ic <- pmap_dfr(grid, function(spec, estimator, L_T, L_P, L_I) {
     cat(sprintf("  %-11s %s  L_T=%d L_P=%d L_I=%s  k=%2d  SSR=%.5f\n",
                 spec, estimator, L_T, L_P, L_I, length(allregs), fit$ssr))
     n <- fit$nobs; k <- length(allregs)
+    iters <- if (is.null(fit$iters)) NA_real_ else fit$iters
     tibble(spec = spec, estimator = estimator, L_T = L_T, L_P = L_P, L_I = L_I,
            k = k, nobs = n, ssr = fit$ssr,
            AIC = n * log(fit$ssr / n) + 2 * k,
-           BIC = n * log(fit$ssr / n) + k * log(n))
-})
+           BIC = n * log(fit$ssr / n) + k * log(n),
+           iters = iters, converged = is.na(iters) | iters < IFE_MAXIT)
+}
+
+## largest designs first, so the slowest IFE fits do not start last
+jobs <- grid %>%
+    mutate(k = pmap_int(list(spec, L_T, L_P, L_I), function(sp, a, b, c)
+        length(design_regs(specs[[sp]], a, b, c)))) %>%
+    arrange(desc(k))
+t0 <- Sys.time()
+res <- mclapply(seq_len(nrow(jobs)), function(r)
+    with(jobs[r, ], fit_ic(spec, estimator, L_T, L_P, L_I)),
+    mc.cores = NCORE, mc.preschedule = FALSE)
+stopifnot(!vapply(res, inherits, logical(1), "try-error"))
+ic <- bind_rows(res) %>% arrange(spec, estimator, L_T, L_P, L_I)
+cat(sprintf("fitted %d models in %.1f min; %d IFE fits stopped at IFE_MAXIT\n",
+            nrow(ic), as.numeric(Sys.time() - t0, units = "mins"), sum(!ic$converged)))
 stopifnot(n_distinct(ic$nobs) == 1)   # common sample across all models
 
 ic <- ic %>%
@@ -280,7 +302,7 @@ sel <- best %>% filter(grid == sprintf("0..%d", LMAX)) %>%
                   distinct(spec, estimator, L_T, L_P, L_I)) %>%
     distinct()
 
-cum_me <- pmap_dfr(sel, function(spec, estimator, L_T, L_P, L_I) {
+cum_me <- mclapply(seq_len(nrow(sel)), function(r) with(sel[r, ], {
     regs    <- specs[[spec]]
     allregs <- design_regs(regs, L_T, L_P, L_I)
     fit <- if (estimator == "AFE") run_afe(Pdata, allregs, regs)
@@ -293,7 +315,9 @@ cum_me <- pmap_dfr(sel, function(spec, estimator, L_T, L_P, L_I) {
                T_pct = q, T_val = Tq[[q]], dg_dT = me, se = sm,
                p.value = 2*pnorm(-abs(me/sm)))
     })
-})
+}), mc.cores = NCORE, mc.preschedule = FALSE)
+stopifnot(!vapply(cum_me, inherits, logical(1), "try-error"))
+cum_me <- bind_rows(cum_me)
 
 ## ========================================================================== ##
 ## 5. Export -------------------------------------------------------------------
@@ -317,7 +341,11 @@ cat("==========================================================================\
 cat(sprintf("Grid L_T, L_P in 0..%d; interaction lag L_I (Interactive): %s\n", LMAX,
             switch(INT_RULE, max = "max(L_T, L_P)", min = "min(L_T, L_P)",
                    free = "selected from 0..min(L_T, L_P)")))
-cat(sprintf("Common sample for all models: n = %d obs\n", ic$nobs[1]))
+cat(sprintf("Common sample for all models: n = %d obs, years %d-%d\n", ic$nobs[1],
+            min(Pdata$year[in_sample]), max(Pdata$year[in_sample])))
+if (any(!ic$converged))
+    cat(sprintf("IFE fits stopped at IFE_MAXIT = %d: %d of %d\n", IFE_MAXIT,
+                sum(!ic$converged), sum(ic$estimator == "IFE")))
 cat("k = number of climate coefficients (FE, trends, factors common to all models)\n\n")
 
 cat("--- Selected (L_T, L_P, L_I) ---\n")

@@ -31,7 +31,7 @@ library(parallel)
 
 root_dir <- "/Users/menghan/Documents/GDP/Shared folder"
 setwd(root_dir)
-source("/Users/menghan/Library/CloudStorage/OneDrive-Norduniversitet/_shared-resources/scripts/_fig_theme.R")
+source("/Users/menghan/Documents/_shared-resources/scripts/_fig_theme.R")
 source(file.path(root_dir, "Revision_2026Aug", "_projection_common.R"))
 out_dir <- file.path(root_dir, "Revision_2026Aug", "output")
 fig_dir <- file.path(root_dir, "Revision_2026Aug", "figures")

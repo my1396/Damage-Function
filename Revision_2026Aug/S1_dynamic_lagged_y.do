@@ -1,6 +1,7 @@
 *! Dynamic panel: lagged dependent variable added to the M = 8 interactive model.
 *!
-*! Six columns per sample:
+*! Six columns per sample -- the main sample (the near-balanced panel of
+*! 3-12_lag_stabilization_main.R, 112 countries) and the full sample (170):
 *!   (1) AFE   within estimator with L.logd_gdp (Nickell-biased benchmark)
 *!   (2) GMM1  collapse, all lags, country quadratic trends, one-step
 *!   (3) GMM2  collapse, all lags, NO country trends,        one-step
@@ -10,20 +11,24 @@
 *!
 *! WHY THE COUNTRY TRENDS COME OUT. The cluster-robust covariance of the moment
 *! conditions is a sum of N_g rank-one matrices, so its rank is at most the
-*! number of countries (122 stationary, 170 full). With the country-specific
-*! quadratic trends in iv() the instrument count is
-*!     8 climate + 54 year + 244 trends + 56 collapsed lags = 362 > 122,
+*! number of countries (112 main, 170 full). With the country-specific
+*! quadratic trends in iv() the instrument count in the main sample is
+*!     8 climate + 54 year + 224 trends + 56 collapsed lags = 342 > 112,
 *! the matrix is singular, xtabond2 falls back to a generalized inverse and the
 *! Hansen statistic collapses to 0.00 with p = 1.000 -- a test with no power,
-*! not evidence of valid instruments (Roodman 2009). The 244 trend instruments
-*! carry 244 parameters too, so they add NOTHING to the Hansen df; collapsing
+*! not evidence of valid instruments (Roodman 2009). The 224 trend instruments
+*! carry 224 parameters too, so they add NOTHING to the Hansen df; collapsing
 *! the gmm() block cut the df from 1353 to 55 and left p at 1.000, because the
 *! binding constraint is total instruments against clusters. Dropping the
-*! trends puts the count at 120 < 122 and every diagnostic becomes informative.
+*! trends puts the count at 120: below the 122 countries of the earlier
+*! stationary sample, but still above the 112 of the main sample, so the
+*! Hansen tests of GMM2 and GMM3 are weakened there too (xtabond2 warns that
+*! the instruments are many). Only the lag-limited GMM4 (67) and GMM5 (69) stay
+*! well below the country count in both samples.
 *!
 *! The previous UNCOLLAPSED column is gone: it also failed the AR(1) test with
-*! the wrong sign (z = +1.77 stationary, +1.29 full), where first-differencing
-*! should induce strong negative first-order correlation.
+*! the wrong sign (z = +1.77 stationary sample, +1.29 full), where
+*! first-differencing should induce strong negative first-order correlation.
 *!
 *! Do NOT add twostep to column (2): with the trends in, the two-step weight
 *! matrix is singular and the estimator degenerates to _b[L.logd_gdp] = 0.
@@ -45,20 +50,31 @@ local KEEP L.logd_gdp `X8'
 * Scratch lines for stepping through the loop body interactively -- set one of
 * these by hand, then run the loop contents. They must stay commented out: in
 * batch mode the second gen aborts the do-file with r(110).
-// gen smp = "stat"
+// gen smp = "main"
 // gen smp = "full"
 
 *==============================================================================*
 **# Loop over the two samples
 *==============================================================================*
-foreach smp in stat full {
+foreach smp in main full {
 
-    if "`smp'" == "stat" {
-        use "data/GDP_reg_panelData.dta", clear
-    }
-    else {
-        use "data/GDP_reg_panelData_full_sample.dta", clear
-        capture drop if iso == "KIR"
+    use "data/GDP_reg_panelData_full_sample.dta", clear
+    capture drop if iso == "KIR"
+
+    * MAIN SAMPLE: the near-balanced panel of 3-12_lag_stabilization_main.R --
+    * the countries observed in at least 75% of the years of the static
+    * (L = 0) model, i.e. of the years with GDP growth and climate for at least
+    * one country (112 countries, 58 years 1962-2019).
+    if "`smp'" == "main" {
+        egen byte nmiss = rowmiss(logd_gdp `X8')
+        gen byte ok0 = nmiss == 0
+        quietly levelsof year if ok0
+        local nyr : word count `r(levels)'
+        bys iso: egen nok0 = total(ok0)
+        keep if nok0 >= 0.75 * `nyr'
+        quietly levelsof iso
+        di as text "main sample: `: word count `r(levels)'' countries, `nyr' years"
+        drop nmiss ok0 nok0
     }
 
     xtset country_id year
@@ -133,12 +149,17 @@ foreach smp in stat full {
 *==============================================================================*
 **# Side-by-side table
 *==============================================================================*
-local MODELS AFE_stat GMM1_stat GMM2_stat GMM3_stat GMM4_stat GMM5_stat ///
+local MODELS AFE_main GMM1_main GMM2_main GMM3_main GMM4_main GMM5_main ///
              AFE_full GMM1_full GMM2_full GMM3_full GMM4_full GMM5_full
 
-* The paper reports the stationary sample only; the full sample stays in the
+* The paper reports the main sample only; the full sample stays in the
 * .txt/.csv exports and the log for reference.
-local MODELS_TEX AFE_stat GMM1_stat GMM2_stat GMM3_stat GMM4_stat GMM5_stat
+* The paper table's AFE column is the static model of tab_cumulative_main
+* (Interactive, L = 0, no lagged y), inserted by 4-3_dynamic_tex_table.R from
+* the R estimates. The AFE with lagged y (column (1) above) stays in the
+* .txt/.csv exports only; its absorb() has year effects and country trend
+* slopes but no country intercepts (c.trend#i.country_id omits them).
+local MODELS_TEX GMM1_main GMM2_main GMM3_main GMM4_main GMM5_main
 
 local VLAB varlabels(               ///
     L.logd_gdp "L.dlnGDP"           ///
@@ -155,10 +176,14 @@ local MT mtitles("AFE" "GMM1" "GMM2" "GMM3" "GMM4" "GMM5"    ///
                  "AFE" "GMM1" "GMM2" "GMM3" "GMM4" "GMM5")
 local PAT pattern(1 0 0 0 0 0 1 0 0 0 0 0)
 local SFMT fmt(%9.0fc %9.0fc %9.0fc 0 0 0 %9.3f %9.3f %9.3f %9.3f)
+* The paper table drops the Sargan test: it is not robust to heteroskedasticity
+* and rejects in every column, so with robust weighting Hansen is the test to
+* read. Sargan stays in the .txt/.csv exports and the log.
+local SFMT_TEX fmt(%9.0fc %9.0fc %9.0fc 0 0 0 %9.3f %9.3f %9.3f)
 
 local TABOPT keep(`KEEP') order(`KEEP') b(%9.5f) se(%9.5f)                     ///
     star(* 0.10 ** 0.05 *** 0.01)                                             ///
-    mgroups("Stationary sample" "Full sample", `PAT')                         ///
+    mgroups("Main sample" "Full sample", `PAT')                         ///
     `MT'                                                                      ///
     stats(N N_g j trends laglim step ar1p ar2p sarganp hansenp,               ///
           labels("Observations" "Countries" "Instruments" "Country trends"    ///
@@ -185,12 +210,12 @@ esttab `MODELS' using "Revision_2026Aug/output/dynamic_lagged_y.csv", ///
 esttab `MODELS_TEX' using "Revision_2026Aug/output/dynamic_lagged_y.tex", ///
     keep(`KEEP') order(`KEEP') b(%9.5f) se(%9.5f) ///
     star(* 0.10 ** 0.05 *** 0.01) ///
-    mtitles("AFE" "GMM1" "GMM2" "GMM3" "GMM4" "GMM5") ///
-    stats(N N_g j trends laglim step ar1p ar2p sarganp hansenp, ///
+    mtitles("GMM1" "GMM2" "GMM3" "GMM4" "GMM5") ///
+    stats(N N_g j trends laglim step ar1p ar2p hansenp, ///
           labels("Observations" "Countries" "Instruments" "Country trends" ///
                  "Lag depth" "GMM step" "AR(1) \$p\$" "AR(2) \$p\$" ///
-                 "Sargan \$p\$" "Hansen \$p\$") ///
-          `SFMT') ///
+                 "Hansen \$p\$") ///
+          `SFMT_TEX') ///
     varlabels(L.logd_gdp "\$\Delta\ln \mathrm{GDP}_{t-1}\$" ///
         tmp "\$T\$" tmp2 "\$T^2\$" pre "\$P\$" pre2 "\$P^2\$" ///
         tmp_pre "\$T \times P\$" tmp2_pre "\$T^2 \times P\$" ///

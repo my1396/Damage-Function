@@ -18,8 +18,8 @@ my_theme <- theme_minimal(base_size = BASE_SIZE) +
     strip.text       = element_text(face = "bold", colour = INK, size = rel(1.05)),
     plot.title       = element_text(face = "bold", size = rel(1.20), hjust = 0.5),
     plot.subtitle    = element_text(colour = INK_SOFT, size = rel(0.95)),
-    axis.title       = element_text(colour = INK_SOFT, size = rel(0.95)),
-    axis.text        = element_text(colour = INK_SOFT, size = rel(0.90)),
+    axis.title       = element_text(colour = INK, size = rel(0.95)),
+    axis.text        = element_text(colour = INK, size = rel(0.90)),
     plot.caption = element_text(
       colour = INK_MUTED, hjust = 0,
       margin = margin(t = 10)
@@ -42,3 +42,9 @@ CAT_LEVELS <- tibble::tribble(
 )
 CAT_LEVELS$group <- seq_len(nrow(CAT_LEVELS))
 FLIP_COL <- "#8E44AD"                                       # purple
+## the reversal group split by direction (8-2); 9-1 pools both in FLIP_COL
+FLIP_LEVELS <- tibble::tribble(
+    ~category,                    ~triple,   ~direction, ~colour,
+    "negative_positive_positive", "–, +, +", "– to +",   "#00A1D5",   # cyan
+    "positive_negative_negative", "+, –, –", "+ to –",   FLIP_COL     # purple
+)

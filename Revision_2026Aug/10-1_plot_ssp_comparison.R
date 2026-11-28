@@ -18,7 +18,7 @@ suppressMessages(library(tidyverse))
 
 root_dir <- "/Users/menghan/Documents/GDP/Shared folder"
 setwd(root_dir)
-source("/Users/menghan/Library/CloudStorage/OneDrive-Norduniversitet/_shared-resources/scripts/_fig_theme.R")
+source("/Users/menghan/Documents/_shared-resources/scripts/_fig_theme.R")
 ## category colours shared with the 9-1 / 8-2 maps
 cat_env <- new.env()
 sys.source(file.path(root_dir, "Revision_2026Aug", "_fig_theme.R"), envir = cat_env)

@@ -1,18 +1,26 @@
 ## ========================================================================== ##
 ## Persistence ratio -> LaTeX table ------------------------------------------- 
 ##
-## Renders output/lag_ratio_within_model.csv (written by
-## 3-2_lag_persistence_ratio.R) as one booktabs table with a panel per
+## Renders output/persistence_ratio_main.csv (written by
+## 3-13_persistence_ratio_main.R, the main sample; or the stationary-sample
+## output/lag_ratio_within_model.csv of 3-2_lag_persistence_ratio.R, given as
+## csv_in) as one booktabs table with a panel per
 ## specification. Columns are the 2 estimators x 5 lag lengths; rows report, at
 ## each temperature point, the impact marginal effect, the cumulative marginal
 ## effect, their ratio rho with its delta-method standard error, and the 95%
 ## confidence band.
 ##
+## Sample: the 112 countries observed in at least 75\% of the 58 years from 1962 to 2019; 
+## every lag length is estimated on the same observations, those with 10 lags of 
+##      climate available; every lag length is estimated on the same observations, 
+##      those with 10 lags of climate available.
+##
 ## rho = 1 is a pure growth effect, rho = 0 a pure level effect, so the band is
 ## read against BOTH nulls -- that is what the table is for.
 ##
-## In : output/lag_ratio_within_model.csv
-##      output/lagged_climate_marginal_effects.csv   (temperature labels)
+## In : output/persistence_ratio_main.csv
+##      output/lagged_climate_marginal_effects.csv   (temperature labels, when
+##                                                    csv_in has no T_val)
 ## Out: <paper>/tables/tab_persistence_ratio.tex
 ##
 ## Usage: Rscript 4-2_persistence_tex_table.R [csv_in] [tex_dir]
@@ -29,7 +37,7 @@ paper_dir <- "/Users/menghan/Documents/GDP/papers/2026-Aug"
 
 args    <- commandArgs(trailingOnly = TRUE)
 csv_in  <- if (length(args) >= 1) args[1] else
-    file.path(out_dir, "lag_ratio_within_model.csv")
+    file.path(out_dir, "persistence_ratio_main.csv")
 tex_dir <- if (length(args) >= 2) args[2] else file.path(paper_dir, "tables")
 
 D_ME    <- 5                       # decimals on the marginal effects
@@ -73,10 +81,25 @@ if (!all(need %in% names(d)))
     stop("missing columns in ", csv_in, ": ",
          paste(setdiff(need, names(d)), collapse = ", "))
 
-## temperature values, for the row-block headings
-Tval <- read_csv(file.path(out_dir, "lagged_climate_marginal_effects.csv"),
-                 show_col_types = FALSE) %>%
+## temperature values, for the row-block headings: from csv_in when it has
+## them (they depend on the sample), else from the stationary-sample fits
+Tval <- (if ("T_val" %in% names(d)) d else
+    read_csv(file.path(out_dir, "lagged_climate_marginal_effects.csv"),
+             show_col_types = FALSE)) %>%
     distinct(T_pct, T_val) %>% deframe()
+stopifnot(!anyDuplicated(names(Tval)))
+
+## sample sentence for the notes, when csv_in records the sample
+smp_note <- if (all(c("countries", "years") %in% names(d))) {
+    stopifnot(n_distinct(d$countries) == 1, n_distinct(d$years) == 1)
+    sprintf(
+        paste(
+            "Main sample: the %d countries observed in at least 75\\%% of",
+            "the 58 years from 1962 to 2019."
+        ),
+        d$countries[1]
+    )
+} else character(0)
 
 ESTS   <- unique(d$estimator)
 LAGS   <- sort(unique(d$L))
@@ -164,15 +187,13 @@ tex <- c(
     "\\vspace{0.4em}",
     "\\begin{minipage}{\\textwidth}",
     "\\footnotesize",
-    paste("\\textit{Notes:} Marginal effects $\\partial g/\\partial T$ are",
+    paste("\\textit{Notes:}", smp_note, "Marginal effects $\\partial g/\\partial T$ are",
           "evaluated at median precipitation and the stated temperature",
-          "percentile of the estimation sample. $\\beta_0$ is the impact",
-          "(contemporaneous) effect and $\\sum_j \\beta_j$ the cumulative",
-          "effect; $L=0$ is omitted because $\\rho \\equiv 1$ there by",
-          "construction. Delta-method standard errors in parentheses.",
+          "percentile of the sample. $\\beta_0$ is the contemporaneous effect and",
+          "$\\sum_j \\beta_j$ the cumulative",
+          "effect; $L=0$ is omitted because $\\rho \\equiv 1$ by construction. ",
           "A band excluding $0$ rejects a pure level effect; a band excluding $1$",
-          "rejects a pure growth effect. AFE = additive fixed effects,",
-          "IFE = interactive fixed effects."),
+          "rejects a pure growth effect. "),
     "\\end{minipage}",
     "\\end{table}")
 
