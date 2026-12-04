@@ -23,7 +23,7 @@ suppressMessages(library(tidyverse))
 ## ========================================================================== ##
 root_dir  <- "/Users/menghan/Documents/GDP/Shared folder"
 out_dir   <- file.path(root_dir, "Revision_2026Aug", "output")
-paper_dir <- "/Users/menghan/Documents/GDP/papers/2026-Aug"
+paper_dir <- "/Users/menghan/Documents/GDP/papers/2026-Nov"
 
 args    <- commandArgs(trailingOnly = TRUE)
 tex_dir <- if (length(args) >= 1) args[1] else file.path(paper_dir, "tables")
@@ -133,10 +133,15 @@ build_table <- function(d, csv_in) {
     }
 
     ## ---- footer rows ------------------------------------------------------
+    ## imputed: country-year cells without an observation, filled by the IFE
+    ## estimator, as a share of the countries x years grid
+    n_year  <- sapply(strsplit(first("years"), "-"), function(y) diff(as.integer(y)) + 1L)
+    imputed <- 1 - first("nobs") / (first("countries") * n_year)
     body <- c(body,
               "\\midrule",
               tex_row("Observations", fmt_int(first("nobs"))),
               tex_row("Countries",    fmt_int(first("countries"))),
+              tex_row("Imputed cells (\\%)", fmt_num(100 * imputed, 1)),
               tex_row("Years",        sub("-", "--", first("years"))),
               "\\bottomrule")
 
@@ -149,7 +154,7 @@ build_table <- function(d, csv_in) {
         paste(sprintf("Cumulative climate effects across samples, %s, $L=%d$.",
                       ESTIMATOR, L),
               "Each column reports the cumulative (long-run) coefficients",
-              "$\\sum_{j=0}^{L}\\beta_j$ from the distributed-lag regression",
+              "$\\sum_{\\ell=0}^{L}\\beta_\\ell$ from the distributed-lag regression",
               "on the full sample or on a panel with countries observed",
               "in at least the stated share of the years.")
     obs_note <- if (L == 0)
@@ -185,6 +190,8 @@ build_table <- function(d, csv_in) {
                           "sample is the main sample of \\autoref{tab:cum_main}."),
                     diff(yrs0) + 1L, yrs0[1], yrs0[2], sub("%", "\\\\%", MAIN)),
             obs_note, "so the samples differ in their countries only.",
+            "Imputed cells are the country-year cells with missing data, which the",
+            "IFE estimator imputes, as a percentage of all country-year cells.",
             "IFE = interactive fixed effects (Bai, 2009) with four factors and",
             "country-specific quadratic trends. $L$ is the number of climate lags",
             "included.",

@@ -28,7 +28,7 @@ suppressMessages(library(tidyverse))
 ## ========================================================================== ##
 root_dir  <- "/Users/menghan/Documents/GDP/Shared folder"
 out_dir   <- file.path(root_dir, "Revision_2026Aug", "output")
-paper_dir <- "/Users/menghan/Documents/GDP/papers/2026-Aug"
+paper_dir <- "/Users/menghan/Documents/GDP/papers/2026-Nov"
 
 args    <- commandArgs(trailingOnly = TRUE)
 csv_in  <- if (length(args) >= 1) args[1] else
@@ -40,6 +40,7 @@ DIGITS     <- 5                                   # decimals on estimates and SE
 IC_DIGITS  <- 2                                   # decimals on the AIC
 ESTIMATORS <- c("IFE", "AFE")                     # column blocks, in order
 SPECS      <- c("Direct", "Interactive")          # sub-blocks within each estimator
+SPEC_LAB   <- c(Direct = "Direct", Interactive = "Complete")  # column headers
 LAGS       <- c(0, 5)                             # columns within each sub-block
 WINDOW     <- "All years"
 REF_L      <- 0                                   # lag length that selects the countries
@@ -58,7 +59,7 @@ meta <- list(
     stub    = "tab_cumulative_main",
     caption = paste("Cumulative climate effects, main sample. Each column",
                     "reports the cumulative (long-run) coefficients",
-                    "$\\sum_{j=0}^{L}\\beta_j$ from the distributed-lag regression.",
+                    "$\\sum_{\\ell=0}^{L}\\beta_\\ell$ from the distributed-lag regression.",
                     "Model (4) is used as the main specification in the text."),
     label   = "tab:cum_main")
 
@@ -136,7 +137,7 @@ build_table <- function(d, ic) {
 
     ## ---- header -----------------------------------------------------------
     h_est  <- header(ESTIMATORS, length(SPECS) * length(LAGS))
-    h_spec <- header(rep(SPECS, length(ESTIMATORS)), length(LAGS))
+    h_spec <- header(rep(unname(SPEC_LAB[SPECS]), length(ESTIMATORS)), length(LAGS))
     body <- c(
         "\\toprule",
         h_est$row,  h_est$rule,

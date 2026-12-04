@@ -29,7 +29,7 @@
 ## ========================================================================== ##
 root_dir  <- "/Users/menghan/Documents/GDP/Shared folder"
 out_dir   <- file.path(root_dir, "Revision_2026Aug", "output")
-paper_dir <- "/Users/menghan/Documents/GDP/papers/2026-Aug"
+paper_dir <- "/Users/menghan/Documents/GDP/papers/2026-Nov"
 
 args    <- commandArgs(trailingOnly = TRUE)
 tex_in  <- if (length(args) >= 1) args[1] else
@@ -165,7 +165,7 @@ NOTES <- paste(
             n_cty, diff(yrs) + 1L),
     sprintf("from %d to %d.", yrs[1], yrs[2]),
     "The dependent variable is the growth rate of GDP per capita. AFE is the",
-    "static model of \\autoref{tab:cum_main} (Interactive, $L=0$), with additive",
+    "static model of \\autoref{tab:cum_main} (Complete, $L=0$), with additive",
     "fixed effects, country-specific quadratic trends and standard errors",
     "clustered by country; it has no lagged dependent variable, which would",
     "make the within estimator subject to \\citet{Nickell1981} bias.",

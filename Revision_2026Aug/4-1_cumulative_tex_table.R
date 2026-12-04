@@ -24,7 +24,7 @@ suppressMessages(library(tidyverse))
 ## ========================================================================== ##
 root_dir <- "/Users/menghan/Documents/GDP/Shared folder"
 out_dir  <- file.path(root_dir, "Revision_2026Aug", "output")
-paper_dir <- "/Users/menghan/Documents/GDP/papers/2026-Aug"
+paper_dir <- "/Users/menghan/Documents/GDP/papers/2026-Nov"
 
 args    <- commandArgs(trailingOnly = TRUE)
 csv_in  <- if (length(args) >= 1) args[1] else

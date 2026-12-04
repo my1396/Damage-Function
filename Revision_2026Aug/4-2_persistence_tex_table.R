@@ -33,7 +33,7 @@ suppressMessages(library(tidyverse))
 ## ========================================================================== ##
 root_dir  <- "/Users/menghan/Documents/GDP/Shared folder"
 out_dir   <- file.path(root_dir, "Revision_2026Aug", "output")
-paper_dir <- "/Users/menghan/Documents/GDP/papers/2026-Aug"
+paper_dir <- "/Users/menghan/Documents/GDP/papers/2026-Nov"
 
 args    <- commandArgs(trailingOnly = TRUE)
 csv_in  <- if (length(args) >= 1) args[1] else
@@ -46,7 +46,7 @@ STUB    <- "tab_persistence_ratio"
 LABEL   <- "tab:persistence_ratio"
 CAPTION <- paste("Persistence of the temperature effect: cumulative versus",
                  "impact marginal effect. The ratio",
-                 "$\\rho = (\\partial g/\\partial T \\mid \\sum_j \\beta_j) /",
+                 "$\\rho = (\\partial g/\\partial T \\mid \\sum_\\ell \\beta_\\ell) /",
                  "(\\partial g/\\partial T \\mid \\beta_0)$ equals one under a",
                  "pure growth effect and zero under a pure level effect.")
 
@@ -154,7 +154,7 @@ for (si in seq_along(SPECS)) {
             body, "\\addlinespace", head_lab,
             tex_row("\\quad Impact $\\beta_0$",
                     fmt(pick(dd, "impact_b0"), D_ME)),
-            tex_row("\\quad Cumulative $\\sum_j \\beta_j$",
+            tex_row("\\quad Cumulative $\\sum_\\ell \\beta_\\ell$",
                     fmt(pick(dd, "cumulative"), D_ME)),
             tex_row("\\quad Ratio $\\rho$", fmt(pick(dd, "ratio"), D_RHO)),
             tex_row("", paste0("(", fmt(pick(dd, "se_ratio"), D_RHO), ")")),
@@ -190,7 +190,7 @@ tex <- c(
     paste("\\textit{Notes:}", smp_note, "Marginal effects $\\partial g/\\partial T$ are",
           "evaluated at median precipitation and the stated temperature",
           "percentile of the sample. $\\beta_0$ is the contemporaneous effect and",
-          "$\\sum_j \\beta_j$ the cumulative",
+          "$\\sum_\\ell \\beta_\\ell$ the cumulative",
           "effect; $L=0$ is omitted because $\\rho \\equiv 1$ by construction. ",
           "A band excluding $0$ rejects a pure level effect; a band excluding $1$",
           "rejects a pure growth effect. "),
